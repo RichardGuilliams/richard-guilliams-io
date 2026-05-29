@@ -1,26 +1,53 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+	--background: #ffffff;
+	--foreground: #171717;
+	--text: #eeeeee;
+	--primary: #00b3d5;
+	--primary-hover: #9fffff;
+	--secondary: #6000ca;
+	--tertiary: #109090;
+	--secondary-hover: #7000ff;
+	--error: #ff1520;
+	--success: #10de94;
+	--disabled: #3f3f3f;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--font-sans: var(--font-geist-sans);
+	--font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+	:root {
+		--background: #0a0a0a;
+		--foreground: #171717;
+	}
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+	background: var(--background);
+	color: var(--foreground);
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill {
+	  -webkit-text-fill-color: white !important;
+  caret-color: white !important;
+
+  -webkit-box-shadow: 0 0 0 1000px var(rgba(0,0,0,.5)) inset !important;
+  box-shadow: 0 0 0 1000px var(rgba(0,0,0,.5)) inset !important;
+
+  background-color: var(rgba(0,0,0,.5)) !important;
+  background-clip: content-box !important;
+
+  transition: background-color 999999s ease-in-out 0s !important;
 }
