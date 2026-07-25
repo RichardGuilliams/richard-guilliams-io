@@ -1,30 +1,66 @@
-import { Header, Footer, Section, Background, Icon, Nav } from 'rg-compy-client';
+import { Header, Footer, Section, Background, Icon, Nav, NavList } from 'rg-compy-client';
 import Style from './Style';
 
-export default function Page({ content, background, container}){
-	const classname = 'z-[4] min-w-[fit-content] bg-none navbar bg-none';
-	const header = {classname: 'z-1 flex fixed justify-between items-center w-screen p-4 border-b-[2px] border-b-[var(--primary)] bg-[rgba(0,0,0,.65)]'}
-	const image = {classname: 'w-[50px]', width:'30', height:'30', src:'/images/logo.png', alt:'richard guilliams io logo'}
+function Config(){
+return {
+	div: { classname: 'z-10 min-w-[fit-content] bg-none page bg-none' },
+	header: {
+		classname: 'z-1 flex fixed justify-between items-center w-screen p-4 border-b-[2px] border-b-[var(--primary)] bg-[rgba(0,0,0,.65)]',
+		content: {
+			text: 'Richard Guilliams IO',
+			classname: 'text-[var(--primary)] text-[1.5rem]', 
+			logo: 'flex'
+		},
+		logo: '',
+		container: { classname: '' }
+	},
+	image: {
+		classname: 'w-[50px]', 
+		width:'30', 
+		height:'30', 
+		src:'/images/logo.png', 
+		alt:'richard guilliams io logo'
+	},
+	nav: {
+		list: {
+			keyname: 'header-nav',
+			items: NavItems
+		},
+		ul:{ classname: 'header-link flex text-white mx-[2rem] desktop' },
+		nav:{ classname: '' },
+		mobileMenu: {
+			classname: 'mobile mobile-menu',
+			input: { classname: 'hidden', id: 'menu-toggle' },
+			label: { classname: 'mobile-layout' },
+			icon: {
+				svg:{ classname: 'fill-[var(--primary)]' },
+				path:{ classname: '' }
+			}
+		}
+	}
+}	
+}
 
+export default function Page({ content, background, container}){
+	const config = Config();
 
 	return(
-		<div className={classname}>
-			<Header 
-				header={header}
-				image={image}
-				nav={
-					<Nav 
-						list={{ keyname: 'header-nav', items: NavItems }} 
-						ul={{classname: 'header-link flex text-white mx-[2rem]'}} 
-						nav={{ classname: '' }}
-					/>
-				}
+		<div className={config.div.classname}>
+			<Header container={config.header} header={config.header} image={config.image}
+				nav={ <Nav config={config.nav}/>}
 			/>
-			<Section 
-				container={container}
-				content={content}
-				background={<BackgroundContent background={background}/>}
-			/>
+			<div className=''>
+				<div className='mobile-nav'>
+					<label htmlFor={config.nav.mobileMenu.input.id}>
+						<Icon.ArrowRight svg={{ classname: 'fill-[var(--primary)]' }} path={{ classname: '' }}/>
+					</label>
+					<nav className='nav'>
+						<NavList config={{ ul: {classname: '' }, list: { items: NavItems}}}/>
+					</nav>
+				</div>
+				<label htmlFor={config.nav.mobileMenu.input.id} className='menu-toggle-active'/>
+			</div>
+			<Section container={container} content={content} background={<BackgroundContent background={background}/>}/>
 			<Footer classname={Style.Footer} content={<FooterContent/>}/>
 		</div>
 	)
@@ -34,10 +70,9 @@ const NavClass = 'text-white mx-3 border-b-[2px] border-b-[rgba(0,0,0,0)] hover:
 
 const NavItems = [
 	{ classname: NavClass, href:'/', text: 'Home' },
-	{ classname: NavClass, href:'/services', text: 'Services' },
+	{ classname: NavClass, href:'/portfolio', text: 'Portfolio' },
 	{ classname: NavClass, href:'/about', text: 'About' },
-	{ classname: NavClass, href:'/contact', text: 'Contact' },
-	{ classname: NavClass, href:'/test', text: 'Test' }
+	{ classname: NavClass, href:'/contact', text: 'Contact' }
 ]
 
 const BackgroundContent = ({background}) => {
@@ -47,7 +82,6 @@ const BackgroundContent = ({background}) => {
 			container={{ classname: 'top-0 fixed w-screen h-screen' }}
 			image={{ classname: 'object-fit -z-2', src: background, alt: 'matrix background' }}
 			overlay={{ classname: '' }}
-
 		/>	
 	)
 }

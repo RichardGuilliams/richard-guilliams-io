@@ -12,11 +12,11 @@ const metadata: MetaData = {
 export default function ServicesPage(){
 	return(
 			<Page
-				container={{classname: 'mt-[7rem]'}}
+				container={{classname: 'mt-[7rem] page-padded'}}
 				content={<div>
 						<PageSection 
-							classname={Style.Section + ' ' + 'sticky flex flex-col'}
-							h={{ type: '1', classname: Style.H1, text: 'Services'}}
+							classname={Style.Section + ' ' + 'sticky flex flex-col page-section'}
+							h={{ type: '1', classname: Style.H1 + ' page-header', text: 'Services'}}
 							content={<Content/>}
 						/>
 
@@ -29,8 +29,8 @@ export default function ServicesPage(){
 
 const Content = () => {
 	return(
-		<div className='-z-1'>
-			<p className={Style.P + ' font-bold'}>I offer a variety of services to help give your business the digital high ground.</p>
+		<div className='-z-1 section-content'>
+			<p className={Style.P + ' font-bold section-p'}>I offer a variety of services to help give your business the digital high ground.</p>
 			{createCards()}
 		</div>
 	)
@@ -46,13 +46,13 @@ function createCards(){
 
 function createServiceList(){
 	const createContainerProps = (addons) => ({ classname: Style.Card.Container + ' ' + Exists(' ', addons)})
-	const createButtonProps = (href) => ({ href: href, text: 'Learn More', classname: Style.Card.Button});
-	const createH2Props = (text) => ({ classname: Style.H2, text });
-	const createPProps = (text) => ({ classname: Style.P, text});
+	const createButtonProps = (href) => ({ href: href, text: 'Learn More', classname: Style.Card.Button + ' card-button'});
+	const createH2Props = (text) => ({ classname: Style.H2 + ' card-h2', text });
+	const createPProps = (text) => ({ classname: Style.P + ' card-p', text});
 	const createBackgroundImageProps = (href) => ({ classname: Style.Card.Background, href })	
 
 	const LandingPage = <Card
-		container={createContainerProps('mt-[2rem]')}
+		container={createContainerProps('mt-[2rem] card-container')}
 		h2={createH2Props('Landing Page')}
 		p={createPProps('A Single Page Site can do wonders for a businesses reputation and acts as a great starting point for a full site when your companies budget allows for it.')}
 		button={createButtonProps('/contact?subject=landing-page')}
