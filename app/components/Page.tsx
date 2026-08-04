@@ -1,4 +1,4 @@
-import { Header, Footer, Section, Background, Icon, Nav, NavList } from 'rg-compy-client';
+import { Header, Footer, Section, Background, Icon, Nav, NavList } from 'rgcompy';
 import Style from './Style';
 
 function Config(){
@@ -22,11 +22,13 @@ return {
 		alt:'richard guilliams io logo'
 	},
 	nav: {
-		list: {
-			keyname: 'header-nav',
-			items: NavItems
+		navList: {
+			list: {
+				keyname: 'header-nav',
+				items: NavItems
+			},
+			ul:{ classname: 'header-link flex text-white mx-[2rem] desktop' }
 		},
-		ul:{ classname: 'header-link flex text-white mx-[2rem] desktop' },
 		nav:{ classname: '' },
 		mobileMenu: {
 			classname: 'mobile mobile-menu',

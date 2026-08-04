@@ -1,7 +1,7 @@
 import Page from '../components/Page'
 import PageSection from '../components/PageSection'
 import Style from '../components/Style';
-import { Card, Background, Exists } from 'rg-compy-client';
+import { Card, Background, Exists } from 'rgcompy';
 import MetaData from 'next/metadata';
 
 const metadata: MetaData = {

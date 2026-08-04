@@ -3,7 +3,7 @@
 import { MetaData } from 'next/metadata';
 import Page from '../components/Page';
 import Style from '../components/Style';
-import { Button, Form, FormInput } from 'rg-compy-client';
+import { Button, Form, FormInput } from 'rgcompy';
 import react, { useState } from 'react';
 import { contactRequest } from '../lib/api/request';
 

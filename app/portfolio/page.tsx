@@ -1,7 +1,7 @@
 import Page from '../components/Page'
 import PageSection from '../components/PageSection'
 import Style from '../components/Style';
-import { Card, Background, Exists } from 'rg-compy-client';
+import { Card, Background, Exists } from 'rgcompy';
 import MetaData from 'next/metadata';
 
 export default function Portfolio({  }){
@@ -81,7 +81,7 @@ const Intro = () => {
 				/>
 				<CertificateCard
 					h3={'Forkify'}
-					p={'Natours was a fun project and really brought my understanding of backend architecture to the next level.'}
+					p={'Through building forkify, my understanding of crud operations, api calls have been polished.'}
 					a={{href: 'https://github.com/RichardGuilliams/forkify', content: 'Check out the repo'}}
 				/>
 			</div>

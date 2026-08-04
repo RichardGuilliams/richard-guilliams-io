@@ -1,5 +1,5 @@
-import { H } from 'rg-compy-client';
-import { Exists } from 'rg-compy-client';
+import { H } from 'rgcompy';
+import { Exists } from 'rgcompy';
 
 export default function PageSection({ h, content, classname }){
 	return(

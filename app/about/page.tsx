@@ -1,7 +1,7 @@
 import PageSection from '../components/PageSection';
 import Style from '../components/Style.ts';
 import Page from '../components/Page';
-import { Section, H } from 'rg-compy-client';
+import { Section, H } from 'rgcompy';
 import {MetaData} from 'next/metadata';
 
 const metadata: MetaData = {
