@@ -1,10 +1,10 @@
-import MetaData from 'next';
+import Metadata from 'next';
 import Page from './components/Page';
 import PageSection from './components/PageSection';
 import Style from './components/Style';
 import { Section, Background, Button, Footer, Header, H, List} from 'rgcompy';
 
-export const metadata: MetaData = {
+export const metadata: Metadata = {
 	title: 'Richard Guilliams IO | Websites For Small Businesses',
 	description: 'websites, websites for small businesses, web developer, designer'
 }

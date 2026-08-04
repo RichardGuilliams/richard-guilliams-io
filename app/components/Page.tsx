@@ -1,3 +1,4 @@
+import { JSX, ReactNode, ElementType } from 'react';
 import { Header, Footer, Section, Background, Icon, Nav, NavList } from 'rgcompy';
 import Style from './Style';
 
@@ -16,8 +17,8 @@ return {
 	},
 	image: {
 		classname: 'w-[50px]', 
-		width:'30', 
-		height:'30', 
+		width:30, 
+		height:30, 
 		src:'/images/logo.png', 
 		alt:'richard guilliams io logo'
 	},
@@ -43,7 +44,13 @@ return {
 }	
 }
 
-export default function Page({ content, background, container}){
+type PageProps = {
+	content: any;
+	container: {classname: string;}
+	background?: string;
+}
+
+export default function Page({ content, background = '/images/colorful-matrix.jpg', container}: PageProps){
 	const config = Config();
 
 	return(
@@ -57,7 +64,7 @@ export default function Page({ content, background, container}){
 						<Icon.ArrowRight svg={{ classname: 'fill-[var(--primary)]' }} path={{ classname: '' }}/>
 					</label>
 					<nav className='nav'>
-						<NavList config={{ ul: {classname: '' }, list: { items: NavItems}}}/>
+						<NavList config={{ ul: {classname: '' }, list: { items: NavItems, keyname: 'nav-item-'}}}/>
 					</nav>
 				</div>
 				<label htmlFor={config.nav.mobileMenu.input.id} className='menu-toggle-active'/>

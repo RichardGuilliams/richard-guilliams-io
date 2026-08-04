@@ -1,13 +1,13 @@
 "use client";
 
-import { MetaData } from 'next/metadata';
+import { Metadata } from 'next';
 import Page from '../components/Page';
 import Style from '../components/Style';
 import { Button, Form, FormInput } from 'rgcompy';
 import react, { useState } from 'react';
 import { contactRequest } from '../lib/api/request';
 
-const metadata: MetaData = {
+const metadata: Metadata = {
 	title: 'Richard Guilliams IO | Contact',
 	description: 'website developer'
 }

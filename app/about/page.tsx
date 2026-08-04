@@ -1,10 +1,10 @@
 import PageSection from '../components/PageSection';
-import Style from '../components/Style.ts';
+import Style from '../components/Style';
 import Page from '../components/Page';
 import { Section, H } from 'rgcompy';
-import {MetaData} from 'next/metadata';
+import {Metadata} from 'next';
 
-const metadata: MetaData = {
+const metadata: Metadata = {
 	title: 'Richard Guilliams IO | About',
 	description: 'website developer'
 }
@@ -18,7 +18,6 @@ export default function About(){
 					classname={Style.Section + ' relative mb-[8rem] m-[1rem] bg-[rgba(0,0,0,.65)] p-[2rem] page-section'}
 					content={<Content/>}
 					h={{ classname: Style.H1 + ' section-h1', type: '', text: 'About The Developer' }}	
-
 				/>
 			}
 		/>

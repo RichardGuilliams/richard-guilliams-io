@@ -2,7 +2,12 @@ import Page from '../components/Page'
 import PageSection from '../components/PageSection'
 import Style from '../components/Style';
 import { Card, Background, Exists } from 'rgcompy';
-import MetaData from 'next/metadata';
+import Metadata from 'next';
+
+const metadata: Metadata = {
+	title: 'Richard Guilliams IO | Portfolio',
+	description: 'website developer'
+}
 
 export default function Portfolio({  }){
 	return(

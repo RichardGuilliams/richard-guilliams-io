@@ -1,6 +1,11 @@
-const EmailTemplate = {};
+type ContactProps = {
+	name: string;
+	subject: string;
+	email: string;
+	message: string;
+}
 
-EmailTemplate.Contact = ({name, subject, email, message}) => {
+const Contact = ({name, subject, email, message}: ContactProps) => {
 	return(
 		<div>
 			<h2>Business Inquiry For Richard Guilliams IO</h2>
@@ -14,5 +19,9 @@ EmailTemplate.Contact = ({name, subject, email, message}) => {
 		</div>
 	)
 }
+
+const EmailTemplate = {
+	Contact
+};
 
 export default EmailTemplate;
