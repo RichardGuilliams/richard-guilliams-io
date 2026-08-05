@@ -17,7 +17,7 @@ export default function About(){
 				<PageSection
 					classname={Style.Section + ' relative mb-[8rem] m-[1rem] bg-[rgba(0,0,0,.65)] p-[2rem] page-section'}
 					content={<Content/>}
-					h={{ classname: Style.H1 + ' section-h1', type: '', text: 'About The Developer' }}	
+					h={{ classname: Style.H1 + ' section-h1', type: 1, text: 'About The Developer' }}	
 				/>
 			}
 		/>

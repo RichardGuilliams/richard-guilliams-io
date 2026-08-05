@@ -21,7 +21,11 @@ export default function ContactPage(){
 	)
 }
 
-const MainSection = ({classname}) => {
+type MainSectionProps = {
+	classname: string;
+}
+
+const MainSection = ({classname} : MainSectionProps) => {
 	return(
 		<div className={classname}>
 			<h1 className={Style.H1 + ' section-h1'}>Contact Me</h1>
@@ -36,7 +40,6 @@ const MainSection = ({classname}) => {
 const ContactForm = () => {
 	const [loading, setLoading] = useState(false);
 	const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '', company: '' })
-
 	const handleChange = createHandleChange(setFormData)
 	const { section, p, input } = setProps(handleChange);
 	const inputs = [
@@ -57,7 +60,7 @@ const ContactForm = () => {
 }
 
 function setProps(handleChange){
-	const section = { classname: 'flex justify-between border-b-[2px] border-b-[var(--primary)] form-section' }
+	const section = { classname: 'flex justify-between border-b-[2px] border-b-[var(--primary)] form-section', id:''}
 	const p = { classname: Style.P + ' form-p', id: ''};
 	const input = { element: 'input', type: 'text', classname: 'w-[100%] ml-[.5rem] text-white form-input', value: '', onChange: handleChange}
 	return { section, p, input }

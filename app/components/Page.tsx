@@ -69,7 +69,7 @@ export default function Page({ content, background = '/images/colorful-matrix.jp
 				</div>
 				<label htmlFor={config.nav.mobileMenu.input.id} className='menu-toggle-active'/>
 			</div>
-			<Section container={container} content={content} background={<BackgroundContent background={background}/>}/>
+			<Section container={container} button={undefined} content={content} background={<BackgroundContent background={background}/>}/>
 			<Footer classname={Style.Footer} content={<FooterContent/>}/>
 		</div>
 	)
@@ -84,7 +84,11 @@ const NavItems = [
 	{ classname: NavClass, href:'/contact', text: 'Contact' }
 ]
 
-const BackgroundContent = ({background}) => {
+type BackgroundContentProps = {
+	background: string;
+}
+
+const BackgroundContent = ({background}: BackgroundContentProps) => {
 	if(!background || background == '') background = '/images/colorful-matrix.jpg';
 	return(
 		<Background 
