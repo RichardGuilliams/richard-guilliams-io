@@ -19,7 +19,7 @@ return {
 		classname: 'w-[50px]', 
 		width:30, 
 		height:30, 
-		src:'/images/logo.png', 
+		src:'/images/Logo.png', 
 		alt:'richard guilliams io logo'
 	},
 	nav: {
