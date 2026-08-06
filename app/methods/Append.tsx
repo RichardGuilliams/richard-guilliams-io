@@ -1,15 +1,19 @@
-const Append = {};
-
-Append.end = (str: string) => {
+const end = (str: string) => {
 	return ' ' + str;
 }
 
-Append.start = (str: string) => {
+const start = (str: string) => {
 	return str + ' ';
 }
 
-Append.safe = (str: string) => {
+const safe = (str: string) => {
 	return ' ' + str + ' '
 }
+
+const Append = {
+	end,
+	start,
+	safe
+};
 
 export default Append;

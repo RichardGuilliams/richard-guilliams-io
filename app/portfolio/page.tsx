@@ -2,7 +2,7 @@ import Page from '../components/Page'
 import PageSection from '../components/PageSection'
 import Style from '../components/Style';
 import { Card, Background, Exists } from 'rgcompy';
-import Metadata from 'next';
+import type { Metadata } from 'next';
 
 const metadata: Metadata = {
 	title: 'Richard Guilliams IO | Portfolio',
@@ -16,7 +16,7 @@ export default function Portfolio({  }){
 			content={
 				<PageSection 
 					classname={Style.Page + ' ' + 'page-section'}
-					h={{ type: '1', classname: Style.H1 + ' page-header', text: 'Portfolio'}}
+					h={{ type: 1, classname: Style.H1 + ' page-header', text: 'Portfolio'}}
 					content={<Content/>}
 				/>
 			}
@@ -33,16 +33,18 @@ const Content = () => {
 	)
 }
 const Intro = () => {
-	const styles = {};
-	styles.container = {classname:'container'};
-	styles.h3 = {classname:'container-h3'};
-	styles.p = {classname: 'container-p'};
-	styles.span = {classname:'container-span'};
-	styles.a = {classname:'container-a'};
+	const styles = {
+		container: {classname:'container'},
+		h3: {classname:'container-h3'},
+		p: {classname: 'container-p'},
+		span: {classname:'container-span'},
+		a: {classname:'container-a'}	
+	};
 
-	const makeh3 = (content) => { return{ classname: 'container-h3', content: content}}
-	const makespan = (content) => { return{ classname: 'container-span', content: content}}
-	const makea = (href, content) => { return{ classname: 'container-a', href: href, content: content}}
+
+	const makeh3 = (content: string) => { return{ classname: 'container-h3', content: content}}
+	const makespan = (content: string) => { return{ classname: 'container-span', content: content}}
+	const makea = (href: string, content: string) => { return{ classname: 'container-a', href: href, content: content}}
 
 	return(
 		<div className='portfolio-section'>
@@ -94,7 +96,16 @@ const Intro = () => {
 	)
 }
 
-const CertificateCard = ({ h3, p, a }) => {
+type CertificateCardProps = {
+	h3: string;
+	p: string;
+	a: {
+		href: string;
+		content: string;
+	};
+}
+
+const CertificateCard = ({ h3, p, a }: CertificateCardProps) => {
 	return (
 		<div className='container pad-bottom'>
 			<h3 className='container-h3'>{h3}</h3>
@@ -104,7 +115,15 @@ const CertificateCard = ({ h3, p, a }) => {
 	)
 }
 
-const Section = ({ container, h3, p, span, a }) => {
+type SectionProps = {
+	container: { classname: string; };
+	h3: { classname: string; content: string; };
+	p: { classname: string; content: string; };
+	a: { classname: string; content: string; href: string; };
+	span: { classname: string; content: string; };
+}
+
+const Section = ({ container, h3, p, span, a }: SectionProps) => {
 	return(
 		<div className={container.classname}>
 			<h3 className={h3.classname}>{h3.content}</h3>

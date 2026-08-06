@@ -1,4 +1,4 @@
-import Metadata from 'next';
+import type { Metadata } from 'next';
 import Page from './components/Page';
 import PageSection from './components/PageSection';
 import Style from './components/Style';
@@ -15,7 +15,7 @@ export default function Home() {
 			content={
 					<PageSection 
 						classname={Style.Page + ' ' + 'page-section'}
-						h={{type: '1', classname: Style.H1 + ' section-h1', text: "It's nice to know a website guy."}}
+						h={{type: 1, classname: Style.H1 + ' section-h1', text: "It's nice to know a website guy."}}
 						content={<Content/>}
 					/>
 			}
@@ -32,6 +32,7 @@ const Content = () => {
 	return(
 		<>
 			<List
+				tag={'list-tag'}
 				element={'p'}
 				propsList={props}
 			/>

@@ -2,7 +2,7 @@ import PageSection from '../components/PageSection';
 import Style from '../components/Style';
 import Page from '../components/Page';
 import { Section, H } from 'rgcompy';
-import {Metadata} from 'next';
+import type {Metadata} from 'next';
 
 const metadata: Metadata = {
 	title: 'Richard Guilliams IO | About',
