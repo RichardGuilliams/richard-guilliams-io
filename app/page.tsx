@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata } from 'next';j
 import Page from './components/Page';
 import PageSection from './components/PageSection';
 import Style from './components/Style';

@@ -76,6 +76,18 @@ select:-webkit-autofill {
 .mobile-nav nav ul div li{
 	margin: 2.5rem 0rem;
 }
+.nav{
+	display: flex;
+	flex-direction: column;
+	height: 100%
+}
+
+.nav ul{
+	display: flex;
+	flex-direction: column;
+	justify-content: space-around;
+	flex: 1;
+}
 
 .page:has(#menu-toggle:checked) .mobile-nav{
 	right:0px;
@@ -192,18 +204,7 @@ select:-webkit-autofill {
 		padding: 1rem 1rem;
 	}
 
-	.nav{
-		display: flex;
-		flex-direction: column;
-		height: 100%
-	}
 
-	.nav ul{
-		display: flex;
-		flex-direction: column;
-		justify-content: space-around;
-		flex: 1;
-	}
 
 	.mobile-nav label svg{
 		width: 45px;
