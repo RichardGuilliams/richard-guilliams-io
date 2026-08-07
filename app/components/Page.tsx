@@ -13,7 +13,7 @@ return {
 			logo: 'flex'
 		},
 		logo: '',
-		container: { classname: '' }
+		container: { classname: 'logo-container' }
 	},
 	image: {
 		classname: 'w-[50px]', 

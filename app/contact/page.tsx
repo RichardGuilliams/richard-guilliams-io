@@ -109,7 +109,7 @@ const ContactForm = () => {
         ...input,
         element: 'textarea',
         id: 'message-input',
-        col: 12,
+        col: 8,
         name: 'message',
         value: formData.message,
       }}
