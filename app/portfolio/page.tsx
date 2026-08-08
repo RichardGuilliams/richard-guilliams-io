@@ -16,7 +16,7 @@ export default function Portfolio({  }){
 			content={
 				<PageSection 
 					classname={Style.Page + ' ' + 'page-section'}
-					h={{ type: 1, classname: Style.H1 + ' page-header', text: 'Portfolio'}}
+					h={{ type: 1, classname: Style.H1 + ' section-h1', text: 'Portfolio'}}
 					content={<Content/>}
 				/>
 			}
@@ -62,7 +62,7 @@ const Intro = () => {
 					h3={makeh3('Resume')}
 					p={{classname: 'container-p', content: 'My resume is always up to date with my latest and most reputable contributions'}}
 					span={makespan('Resume: ')}
-					a={makea('https://docs.google.com/documentj/d/1mK8XXkqa-dlVAAqU48OADHpiyzOGhxBkgqETVghh4HY/edit?usp=sharing', 'Click Here To View Resume')}
+					a={makea('https://docs.google.com/document/d/1mK8XXkqa-dlVAAqU48OADHpiyzOGhxBkgqETVghh4HY/edit?usp=sharing', 'Click Here To View Resume')}
 				/>
 			</div>
 			<div>

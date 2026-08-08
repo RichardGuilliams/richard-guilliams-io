@@ -61,8 +61,8 @@ select:-webkit-autofill {
 }
 
 .mobile-menu{
-	width: 50px;
-	height: 50px;
+	width: 40px;
+	height: 40px;
 }
 
 .page:has(#menu-toggle:checked) .mobile-menu{
@@ -136,6 +136,10 @@ select:-webkit-autofill {
 	color: white;
 }
 
+.container-a{
+
+}
+
 .logo-container{
 	display: flex;
 	align-items: center;
@@ -145,7 +149,15 @@ select:-webkit-autofill {
 	padding-left: .5rem;
 }
 
-@media(max-width: 375px){
+.container-a{
+	color: var(--primary);
+}
+
+.container-a:hover{
+	color: var(--primary-hover);
+}
+
+@media(max-width: 768px){
 	header{
 		padding: .5rem;
 	}
@@ -171,6 +183,10 @@ select:-webkit-autofill {
 	}
 
 	.section-p{
+		font-size: 1rem;
+	}
+
+	.section-button{
 		font-size: 1rem;
 	}
 
@@ -212,15 +228,35 @@ select:-webkit-autofill {
 	}
 }
 
-@media(min-width: 720px){
-	.header{
+@media(min-width: 768px){
+	header{
 		top:0px;
+		padding: .75rem;
+	}
+
+	footer div{
+		padding: .25rem .75rem;
+	}
+
+	footer div svg{
+		width: 45px;
+		height: 45px;
 	}
 
 	.mobile-menu{
 		position:fixed;
 	}
 
+	.logo-container img{
+		width: 40px;
+		height: 40px;
+	}
+
+	.mobile-menu{
+		width: 40px;
+		height: 40px;
+	}
+	
 	.mobile-nav{
 		position:fixed;
 	}
@@ -235,7 +271,7 @@ select:-webkit-autofill {
 
 	.page-padded{
 		margin-top: 0rem;
-		padding-top: 12rem;
+		padding-top: 8rem;
 	}
 
 	.page{
@@ -252,19 +288,20 @@ select:-webkit-autofill {
 		justify-self: center;
 		margin: 0rem 3rem;
 		margin-bottom: 7rem;
-		padding: 2rem 3rem;
+		padding: 1.25rem 2rem;
 	}
 
 	.section-h1{
-		font-size: 5rem;
+		font-size: 2.5rem;
 	}
 
-	.section-p{
-		font-size: 2rem;
+	.section-p, .container-p{
+		font-size: 1.25rem;
 	}
+
 
 	.section-button{
-
+		font-size: 1.25rem;
 	}
 
 	.form{
@@ -287,12 +324,5 @@ select:-webkit-autofill {
 
 	}
 
-	.container-a{
-		color: var(--primary);
-	}
-
-	.container-a:hover{
-		color: var(--primary-hover);
-	}
 }
 
