@@ -60,6 +60,37 @@ select:-webkit-autofill {
 	display: none;
 }
 
+.response-message{
+	position: fixed;
+	top: 0;
+	left: 50%;
+	transform: translate(-50%, -100%);
+	z-index: 12;
+	padding: .75rem 2rem;
+	border-radius: 0 0 10px 10px;
+	transition: transform 0.3s ease;
+}
+
+.response-message.show{
+	transform: translate(-50%, 0);
+}
+
+.reponse-message p{
+	font-weight: bold;
+}
+
+.success{
+	color: white;
+	font-weight: bold;
+	background-color: var(--success);
+}
+
+.failure{
+	color: white;
+	font-weight: bold;
+	background-color: var(--error);
+}
+
 .mobile-menu{
 	width: 40px;
 	height: 40px;

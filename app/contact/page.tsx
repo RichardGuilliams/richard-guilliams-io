@@ -1,6 +1,7 @@
 "use client";
 import Page from '../components/Page';
 import Style from '../components/Style';
+import ResponseMessage from '../components/ResponseMessage';
 import { Form, FormInput } from 'rgcompy';
 import {
   useState,
@@ -9,6 +10,8 @@ import {
   type SetStateAction,
 } from 'react';
 import { contactRequest } from '../lib/api/request';
+
+type submissionResponseMessage = 'success' | 'failure' | null;
 
 type ContactFormData = {
   name: string;
@@ -19,11 +22,15 @@ type ContactFormData = {
 };
 
 export default function ContactPage() {
+	const [showMessage, setShowMessage] = useState<submissionResponseMessage>(null)
   return (
     <Page
       container={{ classname: 'mt-[8rem] page-padded' }}
       content={
-        <MainSection classname={`${Style.Page} page-section`} />
+	<div>
+		<ResponseMessage classname={`${showMessage ? `show ${showMessage}` : ``}`} text={showMessage === 'success' ? 'Message Sent' : 'Message Failed To Send'}/>
+        	<MainSection classname={`${Style.Page} page-section`} setShowMessage={setShowMessage}/>
+	</div>
       }
     />
   );
@@ -31,9 +38,10 @@ export default function ContactPage() {
 
 type MainSectionProps = {
   classname: string;
+  setShowMessage: Dispatch<SetStateAction<submissionResponseMessage>>;
 };
 
-const MainSection = ({ classname }: MainSectionProps) => {
+const MainSection = ({ classname, setShowMessage }: MainSectionProps) => {
   return (
     <div className={classname}>
       <h1 className={`${Style.H1} section-h1`}>Contact Me</h1>
@@ -42,38 +50,42 @@ const MainSection = ({ classname }: MainSectionProps) => {
         Fill out the form below and let&apos;s connect.
       </p>
 
-      <ContactForm />
+      <ContactForm setShowMessage={setShowMessage}/>
     </div>
   );
 };
 
-const ContactForm = () => {
-  const [loading, setLoading] = useState(false);
+type ContactFormProps = {
+	setShowMessage: Dispatch<SetStateAction<submissionResponseMessage>>;
+}
 
-  const [formData, setFormData] = useState<ContactFormData>({
-    name: '',
-    email: '',
-    subject: '',
-    message: '',
-    company: '',
-  });
+const ContactForm = ({ setShowMessage }: ContactFormProps) => {
+	const [loading, setLoading] = useState(false);
 
-  const handleChange = createHandleChange(setFormData);
-  const { section, p, input } = setProps(handleChange);
+	const [formData, setFormData] = useState<ContactFormData>({
+		name: '',
+    		email: '',
+    		subject: '',
+    		message: '',
+    		company: '',
+  	});
 
-  const inputs = [
-    <FormInput
-      key="name"
-      section={section}
-      p={{ ...p, text: 'Name: ' }}
-      input={{
-        ...input,
-        name: 'name',
-        col: 1,
-        id: 'name-input',
-        value: formData.name,
-      }}
-    />,
+  	const handleChange = createHandleChange(setFormData);
+  	const { section, p, input } = setProps(handleChange);
+
+  	const inputs = [
+    	<FormInput
+		key="name"
+      		section={section}
+      		p={{ ...p, text: 'Name: ' }}
+      		input={{
+        		...input,
+        		name: 'name',
+        		col: 1,
+        		id: 'name-input',
+        		value: formData.name,
+      		}}
+    	/>,
 
     <FormInput
       key="email"
@@ -140,7 +152,7 @@ const ContactForm = () => {
         <button
           type="button"
           disabled={loading}
-          onClick={() => handleClick(setLoading, formData)}
+          onClick={() => handleClick(setLoading, setShowMessage, formData)}
           className={`${Style.Button} w-[100%] mt-[1rem] form-button`}
         >
           {loading ? 'Loading...' : 'Submit'}
@@ -192,17 +204,47 @@ function createHandleChange(
 
 async function handleClick(
   setLoading: Dispatch<SetStateAction<boolean>>,
+  setShowMessage: Dispatch<
+    SetStateAction<'success' | 'failure' | null>
+  >,
   formData: ContactFormData
 ): Promise<void> {
+  if (
+    !formData.name ||
+    !formData.email ||
+    !formData.subject ||
+    !formData.message
+  ) {
+    CompleteRequest(setShowMessage, 'failure');
+    return;
+  }
+
+	if(formData.company !== ''){
+		CompleteRequest(setShowMessage, 'failure')
+		return;
+	}
+
   try {
     setLoading(true);
 
     await contactRequest(formData);
 
     console.log('Successfully sent an email');
+
+    CompleteRequest(setShowMessage, 'success');
   } catch (error: unknown) {
+    CompleteRequest(setShowMessage, 'failure');
     console.error('Request failed', error);
   } finally {
     setLoading(false);
   }
+}
+
+function CompleteRequest(setShowMessage: Dispatch<SetStateAction<submissionResponseMessage>>, status: string){
+	setTimeout(() => {
+		setShowMessage(status);
+		setTimeout(() => {
+			setShowMessage(null);
+		}, 3000)
+	}, 1000)
 }
