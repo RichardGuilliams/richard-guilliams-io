@@ -82,7 +82,7 @@ type PageProps = {
 export default function Page({ content, background = '/images/colorful-matrix.jpg', container}: PageProps){
 	console.log(container)
 	return(
-		<div className={divProps}>
+		<div className={divProps.classname}>
 			<Header container={containerProps} header={headerProps} image={imageProps}
 				nav={ <Nav {...navigationProps}/>}
 			/>
