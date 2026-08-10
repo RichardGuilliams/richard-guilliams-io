@@ -240,7 +240,7 @@ async function handleClick(
   }
 }
 
-function CompleteRequest(setShowMessage: Dispatch<SetStateAction<submissionResponseMessage>>, status: string){
+function CompleteRequest(setShowMessage: Dispatch<SetStateAction<submissionResponseMessage>>, status: submissionResponseMessage){
 	setTimeout(() => {
 		setShowMessage(status);
 		setTimeout(() => {
