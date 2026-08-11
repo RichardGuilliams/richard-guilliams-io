@@ -82,6 +82,11 @@ const Intro = () => {
 				<h2 className='container-h2'>Projects</h2>
 				<p className='pad-bottom'>My codebase is updated constantly. Currently I'm in the act of reworking my old portfolio projects to release them under the latest and greatest industry standards. Until then, their domains are currently inactive. I apologize for the inconvenience.</p>
 				<CertificateCard
+					h3={'RGCompy'}
+					p={'RGCompy is one of my prize projects. It is a typescript component library developed and released as a public npm package.'}
+					a={{href: 'https://github.com/RichardGuilliams/rg-compy', content: 'Check out the Repo'}}
+				/>
+				<CertificateCard
 					h3={'Natours'}
 					p={'Natours was a fun project and really brought my understanding of backend architecture to the next level.'}
 					a={{href: 'https://github.com/RichardGuilliams/natours', content: 'Check out the repo'}}
